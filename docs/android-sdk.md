@@ -15,7 +15,7 @@ Able ID SDK обеспечивает надежное распознавание
 
 ## Требования
 
-- **minSdk:** 21
+- **minSdk:** 23
 - **compileSdk:** 35 или выше
 - **JavaVersion:** 17
 - **Kotlin:** 2.1 или новее — если приложение написано на Kotlin (в том числе Android-часть Flutter-проекта)
@@ -24,6 +24,12 @@ Able ID SDK обеспечивает надежное распознавание
 :::caution Тема приложения
 
 Экраны SDK используют тему, заданную у элемента `<application>` в `AndroidManifest.xml`. Если она не наследуется от `Theme.AppCompat` (например, `android:Theme.Material.Light.NoActionBar` из шаблона Jetpack Compose), при запуске проверки приложение завершится с ошибкой `IllegalStateException: You need to use a Theme.AppCompat theme`. Укажите у `<application>` тему на основе AppCompat — для своих Activity прежнюю тему можно сохранить, задав ее в атрибуте `android:theme` каждой Activity.
+
+:::
+
+:::caution Обновление до 1.3.0
+
+С версии 1.3.0 минимальная версия Android — 6.0 (minSdk 23, ранее — 21). Если minSdk вашего приложения ниже 23, сборка завершится ошибкой `Manifest merger failed : uses-sdk:minSdkVersion … cannot be smaller than version 23`. Поднимите minSdk до 23 или оставайтесь на версии `v1.2.0`. API не изменился. В версии 1.3.0 обновлен движок проверки liveness: исправлено падение приложения при запуске камеры во время проверки. Размер приложения на устройствах arm64 вырастет примерно на 6 МБ.
 
 :::
 
@@ -37,11 +43,11 @@ Able ID SDK обеспечивает надежное распознавание
 
 ### Добавление зависимости библиотеки
 
-В файле `build.gradle.kts` модуля app добавьте зависимость SDK (последняя версия — `v1.2.0`):
+В файле `build.gradle.kts` модуля app добавьте зависимость SDK (последняя версия — `v1.3.0`):
 
 ```kotlin
 dependencies {
-    implementation("com.github.theabletechnologies:AbleIDSDK-Jitpack:v1.2.0")
+    implementation("com.github.theabletechnologies:AbleIDSDK-Jitpack:v1.3.0")
 }
 ```
 
@@ -299,15 +305,17 @@ allprojects {
 
 ### Добавление зависимости библиотеки
 
-В файле `build.gradle.kts` модуля app добавьте зависимость SDK в блок dependencies (последняя версия — `v1.2.0`):
+В файле `build.gradle.kts` модуля app добавьте зависимость SDK в блок dependencies (последняя версия — `v1.3.0`):
 
 ```kotlin
 dependencies {
-    implementation("com.github.theabletechnologies:AbleIDSDK-Jitpack:v1.2.0")
+    implementation("com.github.theabletechnologies:AbleIDSDK-Jitpack:v1.3.0")
 }
 ```
 
 Версия Kotlin Gradle Plugin (`org.jetbrains.kotlin.android`, обычно задается в `android/settings.gradle.kts`) должна быть 2.1 или новее.
+
+`minSdk` в `android/app/build.gradle.kts` (блок `defaultConfig`) должен быть 23 или выше. Если там указано `flutter.minSdkVersion` и в вашей версии Flutter оно ниже 23, задайте `minSdk = 23` явно.
 
 ### Настройка темы AppCompat
 
