@@ -52,7 +52,7 @@ https://github.com/theabletechnologies/AbleIDSDK
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/theabletechnologies/AbleIDSDK.git", from: "1.2.0")
+    .package(url: "https://github.com/theabletechnologies/AbleIDSDK.git", from: "1.2.1")
 ]
 ```
 
